@@ -1,4 +1,4 @@
-Program = { [ Spaces ], [ Statement, | Comment ], [ Spaces ], Newline } ;
+Program = { [ Spaces ], [ Statement | Comment ], [ Spaces ], Newline }, Eof ;
 
 Statement = LStatement | RStatement;
 
@@ -7,5 +7,6 @@ RStatement = "R", [ Spaces ], Digit ;
 
 Digit = "0" | "1" - "9", { "0" - "9" } ;
 Comment = "#", { ? Any character except Newline ? } ;
-Spaces = " " { " " };
+Spaces = " " { " " } ;
 Newline = "\n" ;
+Eof = ? End of file ? ;

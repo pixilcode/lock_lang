@@ -1,11 +1,13 @@
+use std::ops::Range;
+
 use logos::Logos;
 
 use crate::span::Span;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Token<'a> {
+pub struct Token<'source> {
     kind: TokenKind,
-    lexeme: &'a str,
+    lexeme: &'source str,
     span: Span,
 }
 
@@ -31,6 +33,8 @@ pub enum TokenKind {
 
     #[regex(".", priority = 0)]
     Error,
+
+    Eof,
 }
 
 pub fn tokenize(str: &'_ str) -> Vec<Token<'_>> {
@@ -45,18 +49,14 @@ pub fn tokenize(str: &'_ str) -> Vec<Token<'_>> {
             unreachable!("any error should be caught by the error tokes")
         };
 
-        let lexer_span = lexer.span();
-        let lexeme_start = lexer_span.start;
-        let lexeme_length = lexer_span.len();
-
-        let span = Span {
-            offset: lexeme_start,
-            length: lexeme_length,
-            column,
-            line,
-        };
-
+        let span = token_span_from_lexer_span(lexer.span(), line, column);
         let lexeme = lexer.slice();
+        let token = Token {
+            kind: token_kind,
+            span,
+            lexeme,
+        };
+        tokens.push(token);
 
         match token_kind {
             TokenKind::Newline => {
@@ -64,16 +64,35 @@ pub fn tokenize(str: &'_ str) -> Vec<Token<'_>> {
                 line += 1;
             }
             _ => {
-                column += lexeme_length as u32;
+                column += span.length as u32;
             }
         }
-
-        tokens.push(Token {
-            kind: token_kind,
-            span,
-            lexeme,
-        })
     }
 
+    let eof_span = token_span_from_lexer_span(lexer.span(), line, column);
+    let eof_lexeme = lexer.slice();
+    let eof_token = Token {
+        kind: TokenKind::Eof,
+        span: eof_span,
+        lexeme: eof_lexeme,
+    };
+    tokens.push(eof_token);
+
     tokens
+}
+
+fn token_span_from_lexer_span(
+    lexer_span: Range<usize>,
+    current_line: u32,
+    current_column: u32,
+) -> Span {
+    let token_offset = lexer_span.start;
+    let token_length = lexer_span.len();
+
+    Span {
+        offset: token_offset,
+        length: token_length,
+        line: current_line,
+        column: current_column,
+    }
 }
