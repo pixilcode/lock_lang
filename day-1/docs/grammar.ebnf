@@ -1,0 +1,10 @@
+Program = { Statement, Newline | Comment, Newline | Newline } ;
+
+Statement = LStatement | RStatement;
+
+LStatement = "L", Digit ;
+RStatement = "R", Digit ;
+
+Digit = "0" | "1" - "9", { "0" - "9" } ;
+Comment = "#", { ? Any character except Newline ? } ;
+Newline = "\n" ;
