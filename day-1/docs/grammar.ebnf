@@ -1,10 +1,11 @@
-Program = { Statement, Newline | Comment, Newline | Newline } ;
+Program = { [ Spaces ], [ Statement, | Comment ], [ Spaces ], Newline } ;
 
 Statement = LStatement | RStatement;
 
-LStatement = "L", Digit ;
-RStatement = "R", Digit ;
+LStatement = "L", [ Spaces ], Digit ;
+RStatement = "R", [ Spaces ], Digit ;
 
 Digit = "0" | "1" - "9", { "0" - "9" } ;
 Comment = "#", { ? Any character except Newline ? } ;
+Spaces = " " { " " };
 Newline = "\n" ;

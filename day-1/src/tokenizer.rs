@@ -17,11 +17,14 @@ pub enum TokenKind {
     #[token("R")]
     RKeyword,
 
-    #[token("\n")]
-    Newline,
-
     #[regex("0|[1-9][0-9]*")]
     Number,
+
+    #[regex(" +")]
+    Spaces,
+
+    #[token("\n")]
+    Newline,
 
     #[regex("#[^\\n]*")]
     Comment,
