@@ -3,6 +3,7 @@ use std::{fs, process};
 use clap::Parser;
 
 mod cli;
+mod parser;
 mod span;
 mod tokenizer;
 
@@ -19,5 +20,6 @@ fn main() {
     };
 
     let tokens = tokenizer::tokenize(&file_contents);
-    println!("{tokens:#?}");
+    let cst = parser::parse(&tokens);
+    println!("{cst}");
 }

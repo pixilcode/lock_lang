@@ -6,9 +6,9 @@ use crate::span::Span;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Token<'source> {
-    kind: TokenKind,
-    lexeme: &'source str,
-    span: Span,
+    pub kind: TokenKind,
+    pub lexeme: &'source str,
+    pub span: Span,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Logos)]
@@ -68,15 +68,6 @@ pub fn tokenize(str: &'_ str) -> Vec<Token<'_>> {
             }
         }
     }
-
-    let eof_span = token_span_from_lexer_span(lexer.span(), line, column);
-    let eof_lexeme = lexer.slice();
-    let eof_token = Token {
-        kind: TokenKind::Eof,
-        span: eof_span,
-        lexeme: eof_lexeme,
-    };
-    tokens.push(eof_token);
 
     tokens
 }
