@@ -2,6 +2,7 @@ use std::{fs, process};
 
 use clap::Parser;
 
+mod ast_builder;
 mod cli;
 mod parser;
 mod span;
@@ -20,6 +21,21 @@ fn main() {
     };
 
     let tokens = tokenizer::tokenize(&file_contents);
+
     let cst = parser::parse(&tokens);
+
     println!("{cst}");
+
+    let ast = ast_builder::build_ast(cst);
+    let ast = match ast {
+        Ok(ast) => ast,
+        Err(errors) => {
+            for error in errors {
+                println!("ERROR: {error:?}");
+            }
+            return;
+        }
+    };
+
+    println!("{ast}");
 }

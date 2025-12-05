@@ -49,6 +49,7 @@ fn l_statement(p: &mut Parser<'_, '_>) {
 
     p.close(m, TreeKind::LStatement);
 }
+
 fn r_statement(p: &mut Parser<'_, '_>) {
     assert!(p.at(TokenKind::RKeyword));
     let m = p.open();
