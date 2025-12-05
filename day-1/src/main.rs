@@ -2,8 +2,10 @@ use std::{fs, process};
 
 use clap::Parser;
 
+mod ast;
 mod ast_builder;
 mod cli;
+mod cst;
 mod parser;
 mod span;
 mod tokenizer;
