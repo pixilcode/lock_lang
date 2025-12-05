@@ -50,11 +50,5 @@ fn pretty_print(f: &mut fmt::Formatter<'_>, tree: &Tree<'_>, level: usize) -> fm
 
 fn pretty_print_token(f: &mut fmt::Formatter<'_>, token: &Token<'_>, level: usize) -> fmt::Result {
     let indent = " ".repeat(level * INDENT_SPACES);
-
-    let kind = token.kind;
-    let lexeme = token.lexeme;
-    let span_line = token.span.line;
-    let span_column = token.span.column;
-
-    writeln!(f, "{indent}{kind:?}({lexeme:?})[{span_line}:{span_column}]")
+    writeln!(f, "{indent}{token}]")
 }

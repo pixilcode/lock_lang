@@ -9,8 +9,8 @@ mod span;
 mod tokenizer;
 
 fn main() {
-    let cli = cli::Args::parse();
-    let file_contents = fs::read_to_string(cli.path);
+    let args = cli::Args::parse();
+    let file_contents = fs::read_to_string(args.path);
 
     let file_contents = match file_contents {
         Ok(file_contents) => file_contents,
@@ -22,9 +22,17 @@ fn main() {
 
     let tokens = tokenizer::tokenize(&file_contents);
 
+    if args.debug_tokens {
+        for token in &tokens {
+            println!("{token}");
+        }
+    }
+
     let cst = parser::parse(&tokens);
 
-    println!("{cst}");
+    if args.debug_cst {
+        println!("{cst}");
+    }
 
     let ast = ast_builder::build_ast(cst);
     let ast = match ast {
@@ -37,5 +45,7 @@ fn main() {
         }
     };
 
-    println!("{ast}");
+    if args.debug_ast {
+        println!("{ast}");
+    }
 }

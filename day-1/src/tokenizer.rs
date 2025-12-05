@@ -1,4 +1,4 @@
-use std::ops::Range;
+use std::{fmt, ops::Range};
 
 use logos::Logos;
 
@@ -85,5 +85,16 @@ fn token_span_from_lexer_span(
         length: token_length,
         line: current_line,
         column: current_column,
+    }
+}
+
+impl fmt::Display for Token<'_> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let kind = self.kind;
+        let lexeme = self.lexeme;
+        let span_line = self.span.line;
+        let span_column = self.span.column;
+
+        writeln!(f, "{kind:?}({lexeme:?})[{span_line}:{span_column}]")
     }
 }

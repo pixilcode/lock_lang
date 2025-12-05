@@ -5,5 +5,18 @@ use clap::Parser;
 #[derive(Debug, Parser)]
 #[command(version, about, long_about = None)]
 pub struct Args {
+    // Path to the file to run
     pub path: PathBuf,
+
+    // Print the tokens
+    #[arg(long)]
+    pub debug_tokens: bool,
+
+    // Print the concrete syntax tree
+    #[arg(long)]
+    pub debug_cst: bool,
+
+    // Print the abstract syntax tree
+    #[arg(long)]
+    pub debug_ast: bool,
 }
