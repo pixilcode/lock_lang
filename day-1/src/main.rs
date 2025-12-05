@@ -4,7 +4,9 @@ use clap::Parser;
 
 mod ast;
 mod ast_builder;
+mod bytecode;
 mod cli;
+mod compiler;
 mod cst;
 mod parser;
 mod span;
@@ -49,5 +51,12 @@ fn main() {
 
     if args.debug_ast {
         println!("{ast}");
+    }
+
+    let bytecode = compiler::compile(ast);
+
+    if args.debug_bytecode {
+        // TODO: build a disassembler
+        println!("{bytecode:?}");
     }
 }

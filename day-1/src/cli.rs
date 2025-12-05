@@ -19,4 +19,8 @@ pub struct Args {
     // Print the abstract syntax tree
     #[arg(long)]
     pub debug_ast: bool,
+
+    // Print the bytecode
+    #[arg(long)]
+    pub debug_bytecode: bool,
 }
