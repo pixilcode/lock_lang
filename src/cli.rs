@@ -8,6 +8,11 @@ pub struct Args {
     // Path to the file to run
     pub path: PathBuf,
 
+    // The highest position the lock dial can
+    // be in
+    #[arg(long)]
+    pub max_dial_position: Option<u32>,
+
     // Print the tokens
     #[arg(long)]
     pub debug_tokens: bool,

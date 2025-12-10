@@ -2,6 +2,8 @@ use std::{fs, process};
 
 use clap::Parser;
 
+use crate::vm::Vm;
+
 mod ast;
 mod ast_builder;
 mod bytecode;
@@ -11,6 +13,7 @@ mod cst;
 mod parser;
 mod span;
 mod tokenizer;
+mod vm;
 
 fn main() {
     let args = cli::Args::parse();
@@ -59,4 +62,11 @@ fn main() {
         // TODO: build a disassembler
         println!("{bytecode:?}");
     }
+
+    let max_dial_position = args.max_dial_position.unwrap_or(99);
+    let mut vm = Vm::new(max_dial_position);
+
+    let result = vm.execute(&bytecode);
+
+    todo!()
 }
