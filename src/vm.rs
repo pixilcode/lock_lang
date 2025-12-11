@@ -3,10 +3,12 @@ use crate::bytecode::Instruction;
 pub struct Vm {
     max_dial_position: u32,
     dial_position: u32,
+    dial_position_at_zero_count: u32,
 }
 
 pub struct ExecutionResult {
     pub dial_position: u32,
+    pub dial_position_at_zero_count: u32,
 }
 
 impl Vm {
@@ -14,6 +16,7 @@ impl Vm {
         Self {
             max_dial_position,
             dial_position: 0,
+            dial_position_at_zero_count: 0,
         }
     }
 
@@ -68,10 +71,15 @@ impl Vm {
                     rest_bytecode = rest;
                 }
             }
+
+            if self.dial_position == 0 {
+                self.dial_position_at_zero_count += 1;
+            }
         }
 
         ExecutionResult {
             dial_position: self.dial_position,
+            dial_position_at_zero_count: self.dial_position_at_zero_count,
         }
     }
 }

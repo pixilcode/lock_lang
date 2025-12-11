@@ -64,8 +64,13 @@ fn main() {
     let max_dial_position = args.max_dial_position.unwrap_or(99);
     let mut vm = Vm::new(max_dial_position);
 
-    let ExecutionResult { dial_position } = vm.execute(&bytecode);
+    let ExecutionResult {
+        dial_position,
+        dial_position_at_zero_count,
+    } = vm.execute(&bytecode);
+
     println!("final dial position: {dial_position}");
+    println!("'dial position at zero' count: {dial_position_at_zero_count}")
 }
 
 fn handle_parse_errors(errors: Vec<ast_builder::ParseError<'_>>) {
