@@ -2,8 +2,15 @@ use crate::bytecode::Instruction;
 
 pub struct Vm {
     max_dial_position: u32,
+    execution_mode: ExecutionMode,
     dial_position: u32,
     dial_position_at_zero_count: u32,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ExecutionMode {
+    Standard,
+    Debug,
 }
 
 pub struct ExecutionResult {
@@ -12,9 +19,10 @@ pub struct ExecutionResult {
 }
 
 impl Vm {
-    pub fn new(max_dial_position: u32) -> Self {
+    pub fn new(max_dial_position: u32, execution_mode: ExecutionMode) -> Self {
         Self {
             max_dial_position,
+            execution_mode,
             dial_position: 0,
             dial_position_at_zero_count: 0,
         }
@@ -22,6 +30,8 @@ impl Vm {
 
     pub fn execute(&mut self, bytecode: &[u8]) -> ExecutionResult {
         let mut rest_bytecode = bytecode;
+
+        self.debug_print();
 
         loop {
             let split_bytecode = rest_bytecode.split_first();
@@ -44,7 +54,11 @@ impl Vm {
                         );
                     };
 
-                    let move_count = u32::from_le_bytes(*number_bytes) % self.max_dial_position;
+                    let move_count = u32::from_le_bytes(*number_bytes);
+
+                    self.debug_print_step(instruction, move_count);
+
+                    let move_count = move_count % self.max_dial_position;
 
                     if move_count > self.dial_position {
                         self.dial_position =
@@ -64,7 +78,11 @@ impl Vm {
                         );
                     };
 
-                    let move_count = u32::from_le_bytes(*number_bytes) % self.max_dial_position;
+                    let move_count = u32::from_le_bytes(*number_bytes);
+
+                    self.debug_print_step(instruction, move_count);
+
+                    let move_count = move_count % self.max_dial_position;
 
                     self.dial_position = (self.dial_position + move_count) % self.max_dial_position;
 
@@ -75,11 +93,28 @@ impl Vm {
             if self.dial_position == 0 {
                 self.dial_position_at_zero_count += 1;
             }
+
+            self.debug_print();
         }
 
         ExecutionResult {
             dial_position: self.dial_position,
             dial_position_at_zero_count: self.dial_position_at_zero_count,
+        }
+    }
+
+    pub fn debug_print(&self) {
+        if self.execution_mode == ExecutionMode::Debug {
+            println!(
+                "dial_position: {}, dial_position_at_zero_count: {}",
+                self.dial_position, self.dial_position_at_zero_count
+            );
+        }
+    }
+
+    pub fn debug_print_step(&self, instruction: Instruction, move_count: u32) {
+        if self.execution_mode == ExecutionMode::Debug {
+            println!("instruction: {instruction:?}, move_count: {move_count}");
         }
     }
 }

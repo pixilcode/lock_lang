@@ -28,4 +28,8 @@ pub struct Args {
     // Print the bytecode
     #[arg(long)]
     pub debug_bytecode: bool,
+
+    // Print VM execution steps
+    #[arg(long)]
+    pub debug_vm: bool,
 }
