@@ -19,11 +19,15 @@ pub struct ExecutionResult {
 }
 
 impl Vm {
-    pub fn new(max_dial_position: u32, execution_mode: ExecutionMode) -> Self {
+    pub fn new(
+        initial_dial_position: u32,
+        max_dial_position: u32,
+        execution_mode: ExecutionMode,
+    ) -> Self {
         Self {
             max_dial_position,
             execution_mode,
-            dial_position: 0,
+            dial_position: initial_dial_position,
             dial_position_at_zero_count: 0,
         }
     }

@@ -61,6 +61,7 @@ fn main() {
         println!("{bytecode:?}");
     }
 
+    let initial_dial_position = args.initial_dial_position.unwrap_or(0);
     let max_dial_position = args.max_dial_position.unwrap_or(99);
     let execution_mode = if args.debug_vm {
         ExecutionMode::Debug
@@ -68,7 +69,7 @@ fn main() {
         ExecutionMode::Standard
     };
 
-    let mut vm = Vm::new(max_dial_position, execution_mode);
+    let mut vm = Vm::new(initial_dial_position, max_dial_position, execution_mode);
 
     let ExecutionResult {
         dial_position,

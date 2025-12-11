@@ -13,6 +13,10 @@ pub struct Args {
     #[arg(long)]
     pub max_dial_position: Option<u32>,
 
+    // The initial position of the lock dial
+    #[arg(long)]
+    pub initial_dial_position: Option<u32>,
+
     // Print the tokens
     #[arg(long)]
     pub debug_tokens: bool,
