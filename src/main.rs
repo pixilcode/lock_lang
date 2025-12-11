@@ -45,9 +45,7 @@ fn main() {
     let ast = match ast {
         Ok(ast) => ast,
         Err(errors) => {
-            for error in errors {
-                println!("ERROR: {error:?}");
-            }
+            handle_parse_errors(errors);
             return;
         }
     };
@@ -68,4 +66,24 @@ fn main() {
 
     let ExecutionResult { dial_position } = vm.execute(&bytecode);
     println!("final dial position: {dial_position}");
+}
+
+fn handle_parse_errors(errors: Vec<ast_builder::ParseError<'_>>) {
+    for error in errors {
+        let error_msg = match error {
+            ast_builder::ParseError::UnexpectedToken(token) => {
+                format!("unexpected token: {token}")
+            }
+            ast_builder::ParseError::InvalidNumber(token, parse_int_error) => {
+                let number_lexeme = token.lexeme;
+                format!("invalid number: {number_lexeme} ({token}, {parse_int_error})")
+            }
+            ast_builder::ParseError::ExpectedNumber(token) => {
+                let token_kind = token.kind;
+                format!("expected number token, found {token_kind:?} ({token})")
+            }
+        };
+
+        eprintln!("ERROR {error_msg:?}");
+    }
 }
