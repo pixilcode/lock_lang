@@ -2,7 +2,7 @@ use std::{fs, process};
 
 use clap::Parser;
 
-use crate::vm::Vm;
+use crate::vm::{ExecutionResult, Vm};
 
 mod ast;
 mod ast_builder;
@@ -66,7 +66,6 @@ fn main() {
     let max_dial_position = args.max_dial_position.unwrap_or(99);
     let mut vm = Vm::new(max_dial_position);
 
-    let result = vm.execute(&bytecode);
-
-    todo!()
+    let ExecutionResult { dial_position } = vm.execute(&bytecode);
+    println!("final dial position: {dial_position}");
 }
