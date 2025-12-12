@@ -2,18 +2,12 @@ use std::{fs, process};
 
 use clap::Parser;
 
-use crate::vm::{ExecutionMode, ExecutionResult, Vm};
+use lock_lang::{
+    ast_builder, compiler, parser, tokenizer,
+    vm::{ExecutionMode, ExecutionResult, Vm},
+};
 
-mod ast;
-mod ast_builder;
-mod bytecode;
 mod cli;
-mod compiler;
-mod cst;
-mod parser;
-mod span;
-mod tokenizer;
-mod vm;
 
 fn main() {
     let args = cli::Args::parse();
