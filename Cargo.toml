@@ -1,8 +1,20 @@
 [package]
 name = "lock_lang"
 version = "0.1.0"
+authors = ["Brendon Bown <brendon.bown@proton.me>"]
+description = "A programming language for solving AOC 2025, day 1, part 1"
+license = "MIT"
+repository = "https://github.com/pixilcode/lock_lang"
 edition = "2024"
+
+[lib]
+name = "lock_lang"
+crate-type = ["lib", "cdylib"]
 
 [dependencies]
 clap = { version = "4.5.53", features = ["derive"] }
 logos = "0.15.1"
+wasm-bindgen = { version = "0.2", optional = true }
+
+[features]
+web = ["dep:wasm-bindgen"]
