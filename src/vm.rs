@@ -62,14 +62,13 @@ impl Vm {
 
                     self.debug_print_step(instruction, move_count);
 
-                    let move_count = move_count % self.max_dial_position;
+                    let move_count = move_count % (self.max_dial_position + 1);
 
                     if move_count > self.dial_position {
-                        self.dial_position =
-                            self.dial_position + self.max_dial_position - move_count
-                    } else {
-                        self.dial_position -= move_count
+                        self.dial_position += self.max_dial_position + 1;
                     }
+
+                    self.dial_position -= move_count;
 
                     rest_bytecode = rest;
                 }
@@ -86,9 +85,8 @@ impl Vm {
 
                     self.debug_print_step(instruction, move_count);
 
-                    let move_count = move_count % self.max_dial_position;
-
-                    self.dial_position = (self.dial_position + move_count) % self.max_dial_position;
+                    self.dial_position =
+                        (self.dial_position + move_count) % (self.max_dial_position + 1);
 
                     rest_bytecode = rest;
                 }
