@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Lock Playground</title>
+        <link href="styles.css" rel="stylesheet" />
+        <script type="module">
+            import init, { hello_world } from "./pkg/lock_lang.js";
+
+            init().then(() => {
+                console.log(hello_world());
+            });
+        </script>
+    </head>
+    <body>
+        <div id="lock-lang-input" contenteditable="plaintext-only"></div>
+        <div id="lock-lang-output"></div>
+    </body>
+</html>

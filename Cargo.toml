@@ -17,4 +17,5 @@ logos = "0.15.1"
 wasm-bindgen = { version = "0.2", optional = true }
 
 [features]
+default = ["web"] # TODO: delete this
 web = ["dep:wasm-bindgen"]

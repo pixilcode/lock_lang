@@ -7,3 +7,9 @@ pub mod parser;
 pub mod span;
 pub mod tokenizer;
 pub mod vm;
+
+#[cfg(feature = "web")]
+pub mod web;
+
+#[cfg(feature = "web")]
+pub use web::*;
