@@ -15,7 +15,8 @@ crate-type = ["lib", "cdylib"]
 clap = { version = "4.5.53", features = ["derive"] }
 logos = "0.15.1"
 wasm-bindgen = { version = "0.2", optional = true }
+web-sys = { version = "0.3.83", optional = true, features = ["Document", "Element", "Window"] }
 
 [features]
 default = ["web"] # TODO: delete this
-web = ["dep:wasm-bindgen"]
+web = ["dep:wasm-bindgen", "dep:web-sys"]
