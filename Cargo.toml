@@ -1,5 +1,6 @@
 [workspace]
 members = ["lock_lang", "lock_lang_cli", "lock_lang_web"]
+resolver = "3"
 
 [workspace.package]
 version = "0.1.0"

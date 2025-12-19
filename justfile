@@ -12,4 +12,4 @@ install-trunk:
     cargo install trunk
 
 serve:
-    cd lock_lang_web && trunk serve web
+    cd lock_lang_web && trunk serve
