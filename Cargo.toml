@@ -1,22 +1,9 @@
-[package]
-name = "lock_lang"
+[workspace]
+members = ["lock_lang", "lock_lang_cli", "lock_lang_web"]
+
+[workspace.package]
 version = "0.1.0"
 authors = ["Brendon Bown <brendon.bown@proton.me>"]
-description = "A programming language for solving AOC 2025, day 1, part 1"
 license = "MIT"
 repository = "https://github.com/pixilcode/lock_lang"
 edition = "2024"
-
-[lib]
-name = "lock_lang"
-crate-type = ["lib", "cdylib"]
-
-[dependencies]
-clap = { version = "4.5.53", features = ["derive"] }
-logos = "0.15.1"
-wasm-bindgen = { version = "0.2", optional = true }
-web-sys = { version = "0.3.83", optional = true, features = ["Document", "Element", "HtmlElement", "Window"] }
-
-[features]
-default = ["web"] # TODO: delete this
-web = ["dep:wasm-bindgen", "dep:web-sys"]

@@ -1,0 +1,13 @@
+[package]
+name = "lock_lang_cli"
+version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+edition.workspace = true
+
+description = "The CLI for lock lang"
+
+[dependencies]
+clap = { version = "4.5.53", features = ["derive"] }
+lock_lang = { path = "../lock_lang" }

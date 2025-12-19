@@ -1,0 +1,14 @@
+[package]
+name = "lock_lang_web"
+version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+edition.workspace = true
+
+description = "The web playground for lock lang"
+
+[dependencies]
+lock_lang = { path = "../lock_lang" }
+wasm-bindgen = "0.2"
+web-sys = { version = "0.3.83", features = ["Document", "Element", "HtmlElement", "Window"] }

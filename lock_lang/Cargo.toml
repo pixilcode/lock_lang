@@ -1,0 +1,12 @@
+[package]
+name = "lock_lang"
+version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+edition.workspace = true
+
+description = "The implementation of lock lang"
+
+[dependencies]
+logos = "0.15.1"
