@@ -5,15 +5,11 @@ clean:
     cargo clean
     rm -r pkg/
 
-verify:
-    wasm-pack --version
+verify-tools:
+    trunk --version
 
-install-wasm-pack:
-    cargo install wasm-pack
-
-build-web:
-    wasm-pack build --target web
-    ln -sf ../pkg/ web/pkg
+install-trunk:
+    cargo install trunk
 
 serve:
-    miniserve web/
+    cd lock_lang_web && trunk serve web
