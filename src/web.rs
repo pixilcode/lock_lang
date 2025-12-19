@@ -1,4 +1,5 @@
 use wasm_bindgen::prelude::*;
+use web_sys::{HtmlElement, js_sys::Function};
 
 // TODO: hookup to the different divs for/input output
 #[wasm_bindgen]
@@ -8,11 +9,23 @@ pub fn hookup_divs() {
     let input_div = document.get_element_by_id("lock-lang-input");
     let output_div = document.get_element_by_id("lock-lang-output");
 
-    let input = input_div
-        .map(|div| div.inner_html())
-        .unwrap_or("INPUT NOT FOUND".to_string());
+    if let Some(input_div) = input_div
+        && let Some(output_div) = output_div
+    {
+        output_div.set_inner_html(&input_div.inner_html());
 
-    output_div
-        .map(|div| div.set_inner_html(&input))
-        .unwrap_or(())
+        let input_div_for_update = input_div.clone();
+
+        let update_output_div: Function = Closure::<dyn Fn()>::new(move || {
+            let input_div_content = input_div_for_update.inner_html();
+            output_div.set_inner_html(&input_div_content);
+        })
+        .into_js_value()
+        .into();
+
+        input_div
+            .dyn_ref::<HtmlElement>()
+            .expect("output div should be an `HtmlElement`")
+            .set_onkeyup(Some(&update_output_div));
+    }
 }

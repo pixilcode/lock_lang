@@ -4,4 +4,5 @@
 
 #lock-lang-output {
     border: 1px solid black;
+    min-height: 1rem;
 }
