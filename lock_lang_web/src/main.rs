@@ -7,18 +7,16 @@ fn main() {
 
 #[component]
 fn App() -> impl IntoView {
-    let (count, set_count) = signal(0);
+    let (content, set_content) = signal("".to_string());
 
     view! {
-        <button
-            on:click=move |_| set_count.set(count.get() + 1)
+        <div
+            class="lock-lang-input"
+            contenteditable="plaintext-only"
+            on:keyup:target=move |ev| set_content.set(ev.target().text_content().unwrap_or_default())
         >
-            "Click me: "
-            {count}
-        </button>
-        <p>
-            "Double count: "
-            {move || count.get() * 2}
-        </p>
+        Hello!
+        </div>
+        <div class="lock-lang-output">{move || content.get()}</div>
     }
 }
