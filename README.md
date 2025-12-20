@@ -12,6 +12,8 @@ It also was an opportunity for me to explore new programming language ideas and 
 
 - [Compiling from Rust to WebAssembly](https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Rust_to_Wasm) for an online IDE
 
+- Client-side rendering with [`leptos`](https://leptos.dev/)
+
 ## Roadmap
 
 - [ ] Compile to web assembly
@@ -26,3 +28,7 @@ It also was an opportunity for me to explore new programming language ideas and 
 - [Resilient LL Parsing Tutorial](https://matklad.github.io/2023/05/21/resilient-ll-parsing-tutorial.html)
 
 - [MDN: Compiling from Rust to WebAssembly](https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Rust_to_Wasm)
+
+- [Trunk tool](https://trunkrs.dev/guide/)
+
+- [Leptos book](https://book.leptos.dev/)
