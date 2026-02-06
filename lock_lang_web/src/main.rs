@@ -2,11 +2,11 @@ use leptos::prelude::*;
 
 fn main() {
     console_error_panic_hook::set_once();
-    leptos::mount::mount_to_body(App);
+    leptos::mount::mount_to_body(Repl);
 }
 
 #[component]
-fn App() -> impl IntoView {
+fn Repl() -> impl IntoView {
     let (content, set_content) = signal("".to_string());
 
     view! {
